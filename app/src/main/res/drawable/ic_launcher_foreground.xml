@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold Industrial Clipboard Body centered inside 66dp safe zone (x: 31..77, y: 24..82) -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M35,31 H73 C75.76,31 78,33.24 78,36 V77 C78,79.76 75.76,82 73,82 H35 C32.24,82 30,79.76 30,77 V36 C30,33.24 32.24,31 35,31 Z" />
+    <!-- Clipboard Top Clasp in Safety Amber -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M45,25 H63 C64.66,25 66,26.34 66,28 V34 C66,35.66 64.66,37 63,37 H45 C43.34,37 42,35.66 42,34 V28 C42,26.34 43.34,25 45,25 Z" />
+    <!-- Inner Slate Chart Panel -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M36,43 H72 V75 H36 Z" />
+    <!-- Ascending Production Output Bars (Safety Amber + White + Emerald) -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M41,61 H47 V71 H41 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M51,53 H57 V71 H51 Z" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M61,47 H67 V71 H61 Z" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "ProdLog",
+  "description": "Daily production report tracker for fast shift data entry with instant PDF and Excel exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

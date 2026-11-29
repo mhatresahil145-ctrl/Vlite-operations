@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">ProdLog</string>
+    <string name="app_tagline">Daily Production Report &amp; Shift Telemetry</string>
+    <string name="auth_hero_title">Precision Shift Reporting</string>
+    <string name="auth_hero_subtitle">Log daily output, scrap, and downtime in seconds. Export clean PDF sheets and Excel (.xlsx) workbooks from the floor.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_sync_badge">Cloud Synced &amp; Secured</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_export">Export</string>
+    <string name="action_log_shift">Log Shift</string>
+    <string name="action_duplicate_last">Repeat Last Shift</string>
+    <string name="action_export_pdf">PDF Report</string>
+    <string name="action_export_excel">Excel (.xlsx)</string>
+    <string name="action_save_report">Save Report</string>
+    <string name="action_update_report">Update Report</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_open_file">Open</string>
+    <string name="action_share_file">Share</string>
+    <string name="search_placeholder">Search machine, product, batch, operator…</string>
+    <string name="empty_reports_title">No production reports yet</string>
+    <string name="empty_reports_subtitle">Tap Log Shift to record your first daily output, scrap count, and downtime in seconds.</string>
+    <string name="empty_filtered_title">No matching reports</string>
+    <string name="empty_filtered_subtitle">Adjust your date range, shift filter, or search text to view saved entries.</string>
+    <string name="confirm_delete_title">Delete Production Report?</string>
+    <string name="confirm_delete_message">This removes the shift log permanently from your synced production history.</string>
+    <string name="export_center_title">Export Center</string>
+    <string name="export_center_subtitle">Generate executive PDF reports or native Excel (.xlsx) spreadsheets with automatic totals.</string>
+    <string name="analytics_title">Floor Analytics</string>
+    <string name="analytics_subtitle">Output efficiency, quality yield, and downtime drivers across shifts.</string>
+</resources>

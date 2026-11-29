@@ -1,0 +1,156 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny all paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprint: ProductionReport
+    function isValidProductionReport(data, userId) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.reportDate is string &&
+             data.reportDate.size() == 10 &&
+             data.reportDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+             data.shift is string &&
+             data.shift.size() <= 16 &&
+             data.shift in ['MORNING', 'AFTERNOON', 'NIGHT'] &&
+             data.lineOrMachine is string &&
+             data.lineOrMachine.size() >= 1 &&
+             data.lineOrMachine.size() <= 100 &&
+             data.productName is string &&
+             data.productName.size() >= 1 &&
+             data.productName.size() <= 120 &&
+             (!('batchNumber' in data) || (data.batchNumber is string && data.batchNumber.size() <= 60)) &&
+             data.operatorName is string &&
+             data.operatorName.size() >= 1 &&
+             data.operatorName.size() <= 100 &&
+             data.targetQty is int &&
+             data.targetQty >= 0 &&
+             data.targetQty <= 10000000 &&
+             data.producedQty is int &&
+             data.producedQty >= 0 &&
+             data.producedQty <= 10000000 &&
+             data.rejectedQty is int &&
+             data.rejectedQty >= 0 &&
+             data.rejectedQty <= 10000000 &&
+             data.unit is string &&
+             data.unit.size() >= 1 &&
+             data.unit.size() <= 20 &&
+             data.runtimeMinutes is int &&
+             data.runtimeMinutes >= 0 &&
+             data.runtimeMinutes <= 1440 &&
+             data.downtimeMinutes is int &&
+             data.downtimeMinutes >= 0 &&
+             data.downtimeMinutes <= 1440 &&
+             (!('downtimeReason' in data) || (data.downtimeReason is string && data.downtimeReason.size() <= 120)) &&
+             (!('remarks' in data) || (data.remarks is string && data.remarks.size() <= 500)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/production_reports/{reportId} {
+      // Single-document read enforces path variable hardening
+      allow get: if isSignedIn() && isValidId(reportId) && isOwner(userId);
+
+      // User-scoped subcollection list enforces path ownership without existing()
+      allow list: if isOwner(userId);
+
+      // CREATE: strict schema, required keys, allowlisted keys (no 'id' field), server timestamps
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'reportDate',
+                         'shift',
+                         'lineOrMachine',
+                         'productName',
+                         'operatorName',
+                         'targetQty',
+                         'producedQty',
+                         'rejectedQty',
+                         'unit',
+                         'runtimeMinutes',
+                         'downtimeMinutes',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'reportDate',
+                         'shift',
+                         'lineOrMachine',
+                         'productName',
+                         'batchNumber',
+                         'operatorName',
+                         'targetQty',
+                         'producedQty',
+                         'rejectedQty',
+                         'unit',
+                         'runtimeMinutes',
+                         'downtimeMinutes',
+                         'downtimeReason',
+                         'remarks',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidProductionReport(incoming(), userId);
+
+      // UPDATE: starts with validation helper, enforces immutability & action-based key allowlist
+      allow update: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       isOwner(userId) &&
+                       isValidProductionReport(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'reportDate',
+                         'shift',
+                         'lineOrMachine',
+                         'productName',
+                         'batchNumber',
+                         'operatorName',
+                         'targetQty',
+                         'producedQty',
+                         'rejectedQty',
+                         'unit',
+                         'runtimeMinutes',
+                         'downtimeMinutes',
+                         'downtimeReason',
+                         'remarks',
+                         'updatedAt'
+                       ]);
+
+      // DELETE: owner only with path variable hardening
+      allow delete: if isSignedIn() && isValidId(reportId) && isOwner(userId);
+    }
+  }
+}

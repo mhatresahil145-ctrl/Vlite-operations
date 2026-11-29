@@ -1,0 +1,105 @@
+{
+  "entities": {
+    "ProductionReport": {
+      "title": "ProductionReport",
+      "description": "A daily shift production report entry recording output, scrap, downtime, and operational metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent users/{userId} path."
+        },
+        "reportDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Production date in ISO YYYY-MM-DD format."
+        },
+        "shift": {
+          "type": "string",
+          "enum": ["MORNING", "AFTERNOON", "NIGHT"],
+          "description": "Production shift identifier."
+        },
+        "lineOrMachine": {
+          "type": "string",
+          "description": "Production line or machine identifier (1-100 chars)."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Manufactured product or SKU name (1-120 chars)."
+        },
+        "batchNumber": {
+          "type": "string",
+          "description": "Optional lot or batch tracking code (0-60 chars)."
+        },
+        "operatorName": {
+          "type": "string",
+          "description": "Shift supervisor or machine operator name (1-100 chars)."
+        },
+        "targetQty": {
+          "type": "integer",
+          "description": "Planned target quantity for the shift (0 to 10,000,000)."
+        },
+        "producedQty": {
+          "type": "integer",
+          "description": "Total actual units produced (0 to 10,000,000)."
+        },
+        "rejectedQty": {
+          "type": "integer",
+          "description": "Defective or scrapped units (0 to 10,000,000)."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Measurement unit such as pcs, kg, boxes, m, liters, tons (1-20 chars)."
+        },
+        "runtimeMinutes": {
+          "type": "integer",
+          "description": "Active machine runtime in minutes (0 to 1440)."
+        },
+        "downtimeMinutes": {
+          "type": "integer",
+          "description": "Unplanned or planned downtime in minutes (0 to 1440)."
+        },
+        "downtimeReason": {
+          "type": "string",
+          "description": "Optional categorized downtime reason (0-120 chars)."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Optional shift handover or quality remarks (0-500 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last modification timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "reportDate",
+        "shift",
+        "lineOrMachine",
+        "productName",
+        "operatorName",
+        "targetQty",
+        "producedQty",
+        "rejectedQty",
+        "unit",
+        "runtimeMinutes",
+        "downtimeMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/production_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ProductionReport" },
+      "description": "User-scoped daily production report entries owned exclusively by userId."
+    }
+  }
+}
